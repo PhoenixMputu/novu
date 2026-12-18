@@ -97,6 +97,7 @@ export const envValidators = {
         REDIS_HOST: str({ default: undefined }),
         REDIS_PORT: str({ default: undefined }),
       }),
+  REDIS_USERNAME: str({ default: undefined }),
   REDIS_TLS: json({ default: undefined }),
   REDIS_MASTER_HOST: str({ default: '' }),
   REDIS_MASTER_PORT: str({ default: '' }),

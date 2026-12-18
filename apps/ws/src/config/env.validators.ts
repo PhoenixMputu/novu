@@ -41,6 +41,7 @@ export const envValidators = {
         REDIS_HOST: str({ default: undefined }),
         REDIS_PORT: str({ default: undefined }),
       }),
+  REDIS_USERNAME: str({ default: undefined }),
   REDIS_TLS: json({ default: undefined }),
   IS_IN_MEMORY_CLUSTER_MODE_ENABLED: bool({ default: false }),
   REDIS_CLUSTER_SERVICE_HOST: str({ default: undefined }),

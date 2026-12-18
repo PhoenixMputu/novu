@@ -23,6 +23,7 @@ interface IRedisConfig {
   keepAlive?: string;
   keyPrefix?: string;
   password?: string;
+  username?: string;
   port?: string;
   tls?: ConnectionOptions;
   ttl?: string;
@@ -49,6 +50,7 @@ export const getRedisProviderConfig = (): IRedisProviderConfig => {
     port: convertStringValues(process.env.REDIS_PORT),
     ttl: convertStringValues(process.env.REDIS_TTL),
     password: convertStringValues(process.env.REDIS_PASSWORD),
+    username: convertStringValues(process.env.REDIS_USERNAME),
     connectTimeout: convertStringValues(process.env.REDIS_CONNECT_TIMEOUT),
     keepAlive: convertStringValues(process.env.REDIS_KEEP_ALIVE),
     family: convertStringValues(process.env.REDIS_FAMILY),
@@ -63,7 +65,7 @@ export const getRedisProviderConfig = (): IRedisProviderConfig => {
   const db = redisConfig.db ? Number(redisConfig.db) : undefined;
   const port = redisConfig.port ? Number(redisConfig.port) : DEFAULT_PORT;
   const host = redisConfig.host || DEFAULT_HOST;
-  const { password } = redisConfig;
+  const { password, username } = redisConfig;
   const connectTimeout = redisConfig.connectTimeout ? Number(redisConfig.connectTimeout) : DEFAULT_CONNECT_TIMEOUT;
   const family = redisConfig.family ? Number(redisConfig.family) : DEFAULT_FAMILY;
   const keepAlive = redisConfig.keepAlive ? Number(redisConfig.keepAlive) : DEFAULT_KEEP_ALIVE;
@@ -76,6 +78,7 @@ export const getRedisProviderConfig = (): IRedisProviderConfig => {
     host,
     port,
     password,
+    ...(username && { username }),
     connectTimeout,
     family,
     keepAlive,
